@@ -1,0 +1,11 @@
+Read the review below.
+
+Classify its sentiment.
+
+Allowed outputs:
+
+Positive
+Negative
+
+Review:
+{text}

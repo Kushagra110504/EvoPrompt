@@ -1,0 +1,9 @@
+Determine whether the sentiment of the text is positive or negative.
+
+Return ONLY one word:
+
+Positive
+Negative
+
+Text:
+{text}

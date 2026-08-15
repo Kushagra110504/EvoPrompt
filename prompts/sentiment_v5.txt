@@ -1,0 +1,9 @@
+Sentiment Analysis Task
+
+Output exactly one word:
+
+Positive
+Negative
+
+Input:
+{text}

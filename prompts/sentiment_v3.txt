@@ -1,0 +1,9 @@
+You are a sentiment classifier.
+
+Analyze the text and return ONLY:
+
+Positive
+Negative
+
+Text:
+{text}
