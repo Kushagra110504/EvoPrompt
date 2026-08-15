@@ -1,9 +1,15 @@
-from src.evolution.population import load_population
+from pathlib import Path
+
 from src.evaluator.run_evaluation import evaluate_prompt
+
+from src.evolution.population import load_population
 from src.evolution.selection import (
     rank_population,
     select_survivors
 )
+from src.evolution.mutation import mutate_prompt
+from src.evolution.save_prompt import save_prompt
+from src.evolution.replacement import choose_best
 
 
 def main():
@@ -29,19 +35,6 @@ def main():
         top_k=2
     )
 
-    print("\n=== PROMPT RANKING ===\n")
-
-    for i, result in enumerate(ranked, start=1):
-        print(f"{i}. {result['prompt']}")
-        print(f"   Fitness: {result['fitness']}")
-        print(f"   Accuracy: {result['accuracy']}")
-        print(f"   Format Compliance: {result['format_compliance']}")
-        print(f"   Average Latency: {result['average_latency']}")
-        print()
-
-    print("=== BEST PROMPT ===")
-    print(ranked[0]["prompt"])
-
     print("\n=== SURVIVORS ===\n")
 
     for survivor in survivors:
@@ -49,6 +42,42 @@ def main():
             f"{survivor['prompt']} "
             f"(fitness={survivor['fitness']})"
         )
+
+    parent_file = survivors[0]["prompt"]
+
+    parent_prompt = Path(
+        parent_file
+    ).read_text(
+        encoding="utf-8"
+    )
+
+    child_prompt = mutate_prompt(
+        parent_prompt
+    )
+
+    save_prompt(
+        child_prompt,
+        "generated_prompts/child_1.txt"
+    )
+
+    child_evaluation = evaluate_prompt(
+        "generated_prompts/child_1.txt",
+        num_samples=10
+    )
+
+    winner = choose_best(
+        survivors[0]["fitness"],
+        child_evaluation["fitness"]
+    )
+
+    print("\n=== CHILD FITNESS ===\n")
+    print(child_evaluation)
+
+    print("\n=== WINNER ===\n")
+    print(winner)
+
+    print("\n=== CHILD PROMPT ===\n")
+    print(child_prompt)
 
 
 if __name__ == "__main__":

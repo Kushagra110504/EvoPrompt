@@ -11,6 +11,7 @@ def evaluate_prompt(prompt_file: str, num_samples: int = 10):
     correct_count = 0
     compliant_count = 0
     total_latency = 0
+    total_tokens = 0
 
     for _, row in df.head(num_samples).iterrows():
         text = row["text"]
@@ -32,6 +33,7 @@ def evaluate_prompt(prompt_file: str, num_samples: int = 10):
             compliant_count += 1
 
         total_latency += result["latency"]
+        total_tokens += result["total_tokens"]
 
     accuracy = correct_count / num_samples
 
@@ -39,7 +41,15 @@ def evaluate_prompt(prompt_file: str, num_samples: int = 10):
 
     average_latency = total_latency / num_samples
 
-    token_efficiency = 1.0
+    average_tokens = total_tokens / num_samples
+
+    token_efficiency = max(
+        0,
+        min(
+            1,
+            1 - (average_tokens / 500)
+        )
+    )
 
     latency_score = max(
         0,
@@ -60,6 +70,7 @@ def evaluate_prompt(prompt_file: str, num_samples: int = 10):
         "accuracy": round(accuracy, 4),
         "format_compliance": round(format_compliance, 4),
         "average_latency": round(average_latency, 4),
+        "average_tokens": round(average_tokens, 2),
         "fitness": fitness,
         "samples": num_samples
     }

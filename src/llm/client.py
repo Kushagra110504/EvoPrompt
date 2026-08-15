@@ -31,5 +31,8 @@ def generate(prompt: str) -> dict:
 
     return {
         "response": response_text,
-        "latency": latency
+        "latency": latency,
+        "prompt_tokens": completion.usage.prompt_tokens,
+        "completion_tokens": completion.usage.completion_tokens,
+        "total_tokens": completion.usage.total_tokens
     }
