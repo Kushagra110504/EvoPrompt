@@ -1,0 +1,9 @@
+Classify the sentiment of the following text.
+
+Return ONLY one word:
+
+Positive
+Negative
+
+Text:
+{text}

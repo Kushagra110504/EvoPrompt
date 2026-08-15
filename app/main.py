@@ -1,24 +1,40 @@
 from src.data.loader import load_dataset
 from src.llm.client import generate
+from src.prompts.template import build_prompt
+from src.evaluator.evaluator import evaluate_prediction
 
 
 def main():
     df = load_dataset()
 
-    first_text = df.iloc[0]["text"]
+    text = df.iloc[0]["text"]
+    label = df.iloc[0]["label"]
 
-    result = generate(first_text)
+    prompt = build_prompt(
+        "prompts/sentiment_v1.txt",
+        text
+    )
 
-    print("Dataset loaded successfully")
-    print(f"Total Rows: {len(df)}")
+    result = generate(prompt)
 
-    print("\nInput Text:")
-    print(first_text)
+    evaluation = evaluate_prediction(
+        result["response"],
+        label
+    )
 
-    print("\nModel Response:")
+    print("\nINPUT:")
+    print(text)
+
+    print("\nGROUND TRUTH:")
+    print(label)
+
+    print("\nMODEL RESPONSE:")
     print(result["response"])
 
-    print("\nLatency:")
+    print("\nEVALUATION:")
+    print(evaluation)
+
+    print("\nLATENCY:")
     print(f"{result['latency']:.3f} seconds")
 
 
