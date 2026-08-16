@@ -1,0 +1,11 @@
+You are a sentiment classifier.
+
+Classify the sentiment of the following text.
+
+Return ONLY one word:
+
+Positive
+Negative
+
+Text:
+{text}
